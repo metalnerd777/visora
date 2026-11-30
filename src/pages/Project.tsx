@@ -88,7 +88,7 @@ function ProjectPage({ project, onBack }: ProjectPageProps) {
     <main className="px-6 pt-10 pb-20 transition-colors md:px-10 md:pt-8 md:pb-28">
       <div className="mx-auto max-w-7xl">
         {/* Navegación superior */}
-        <div className="mb-12 flex flex-wrap items-center justify-between gap-4 border-b border-neutral-200/60 pb-6 dark:border-neutral-800/80">
+        <div className="mb-10 flex flex-col gap-4 border-b border-neutral-200/60 pb-6 dark:border-neutral-800/80 sm:flex-row sm:items-center sm:justify-between">
           <button
             type="button"
             onClick={onBack}
@@ -100,7 +100,7 @@ function ProjectPage({ project, onBack }: ProjectPageProps) {
 
           {/* Selector de visualización de fotos */}
           {!requiresPin && project.photos.length > 1 && (
-            <div className="flex items-center gap-1.5 rounded-full border border-neutral-200/80 bg-neutral-100/70 p-1 text-xs tracking-wider dark:border-neutral-800 dark:bg-neutral-900/60">
+            <div className="flex self-start items-center gap-1.5 rounded-full border border-neutral-200/80 bg-neutral-100/70 p-1 text-xs tracking-wider dark:border-neutral-800 dark:bg-neutral-900/60 sm:self-auto">
               <button
                 type="button"
                 onClick={() => setLayoutMode("masonry")}

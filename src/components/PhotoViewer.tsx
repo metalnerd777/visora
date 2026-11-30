@@ -144,13 +144,13 @@ function PhotoViewer({
     >
       {/* Controles superiores (Zoom y Cerrar) */}
       <div
-        className="absolute right-6 top-6 z-30 flex items-center gap-2.5"
+        className="absolute right-4 top-4 md:right-6 md:top-6 z-30 flex items-center gap-2"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={toggleZoom}
-          className="flex h-11 items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-4 text-xs font-medium tracking-wider text-white backdrop-blur-xl transition-all duration-300 hover:bg-white/25 active:scale-95"
+          className="flex h-10 md:h-11 items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 md:px-4 text-xs font-medium tracking-wider text-white backdrop-blur-xl transition-all duration-300 hover:bg-white/25 active:scale-95"
           aria-label={zoomed ? "Alejar imagen" : "Acercar imagen"}
           title="Doble clic en la imagen para alternar zoom"
         >
@@ -160,7 +160,7 @@ function PhotoViewer({
         <button
           type="button"
           onClick={onClose}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-xl transition-all duration-300 hover:scale-105 hover:bg-white/25 active:scale-95"
+          className="flex h-10 w-10 md:h-11 md:w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-xl transition-all duration-300 hover:scale-105 hover:bg-white/25 active:scale-95"
           aria-label="Cerrar visor"
         >
           <svg
@@ -178,7 +178,7 @@ function PhotoViewer({
         </button>
       </div>
 
-      {/* Flecha Anterior */}
+      {/* Flecha Anterior (solo en pantallas desktop md+ para no tapar la foto en móviles) */}
       {hasPrevious && (
         <button
           type="button"
@@ -186,7 +186,7 @@ function PhotoViewer({
             e.stopPropagation();
             onPrevious?.();
           }}
-          className="absolute left-4 md:left-6 top-1/2 z-30 flex h-12 w-12 md:h-13 md:w-13 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-xl transition-all duration-300 hover:scale-105 hover:bg-white/25 active:scale-95"
+          className="absolute left-6 top-1/2 z-30 hidden md:flex h-12 w-12 md:h-13 md:w-13 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-xl transition-all duration-300 hover:scale-105 hover:bg-white/25 active:scale-95"
           aria-label="Imagen anterior"
         >
           <svg
@@ -205,11 +205,11 @@ function PhotoViewer({
 
       {/* Imagen Principal */}
       <div
-        className="flex max-h-full max-w-full flex-col items-center select-none"
+        className="flex min-h-[50vh] max-h-full max-w-full flex-col items-center justify-center select-none"
         onClick={(e) => e.stopPropagation()}
       >
         <div
-          className={`overflow-auto rounded-lg transition-all duration-300 ${
+          className={`overflow-auto rounded-lg transition-all duration-300 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
             zoomed ? "max-h-[84vh] max-w-[94vw] cursor-zoom-out" : "cursor-zoom-in"
           }`}
           onDoubleClick={toggleZoom}
@@ -226,16 +226,30 @@ function PhotoViewer({
             className={`rounded-lg object-contain shadow-2xl transition-transform duration-300 ${
               zoomed
                 ? "max-h-none max-w-none w-[160vw] sm:w-[130vw] md:w-[115vw]"
-                : "max-h-[80vh] max-w-[90vw]"
+                : "max-h-[75vh] md:max-h-[80vh] max-w-[92vw] md:max-w-[90vw]"
             }`}
           />
         </div>
 
-        {/* Ficha técnica minimalista inferior */}
-        <div className="mt-5 flex items-center gap-4 rounded-full border border-white/15 bg-neutral-900/80 px-6 py-2 text-xs tracking-wider text-white/90 backdrop-blur-xl shadow-lg">
+        {/* Ficha técnica minimalista inferior y navegación integrada en móvil */}
+        <div className="mt-4 md:mt-5 flex items-center gap-3 md:gap-4 rounded-full border border-white/15 bg-neutral-900/85 px-4 md:px-6 py-2 text-xs tracking-wider text-white/90 backdrop-blur-xl shadow-lg">
+          {hasPrevious && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onPrevious?.();
+              }}
+              className="flex h-6 w-6 items-center justify-center rounded-full text-white/80 hover:bg-white/15 md:hidden"
+              aria-label="Imagen anterior"
+            >
+              ←
+            </button>
+          )}
+
           {title && (
             <>
-              <span className="font-light">{title}</span>
+              <span className="font-light truncate max-w-[140px] sm:max-w-xs">{title}</span>
               <span className="h-3 w-px bg-white/20" />
             </>
           )}
@@ -243,10 +257,24 @@ function PhotoViewer({
           <span className="font-mono text-white/70">
             {currentIndex + 1} // {totalPhotos}
           </span>
+
+          {hasNext && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onNext?.();
+              }}
+              className="flex h-6 w-6 items-center justify-center rounded-full text-white/80 hover:bg-white/15 md:hidden"
+              aria-label="Siguiente imagen"
+            >
+              →
+            </button>
+          )}
         </div>
       </div>
 
-      {/* Flecha Siguiente */}
+      {/* Flecha Siguiente (solo en pantallas desktop md+ para no tapar la foto en móviles) */}
       {hasNext && (
         <button
           type="button"
@@ -254,7 +282,7 @@ function PhotoViewer({
             e.stopPropagation();
             onNext?.();
           }}
-          className="absolute right-4 md:right-6 top-1/2 z-30 flex h-12 w-12 md:h-13 md:w-13 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-xl transition-all duration-300 hover:scale-105 hover:bg-white/25 active:scale-95"
+          className="absolute right-6 top-1/2 z-30 hidden md:flex h-12 w-12 md:h-13 md:w-13 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-xl transition-all duration-300 hover:scale-105 hover:bg-white/25 active:scale-95"
           aria-label="Siguiente imagen"
         >
           <svg

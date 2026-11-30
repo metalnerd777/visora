@@ -27,7 +27,7 @@ function BlogPage() {
     <main className="px-6 pt-10 pb-20 transition-colors md:px-10 md:pt-5 md:pb-24">
       <div className="mx-auto max-w-7xl">
         {/* Encabezado */}
-        <header className="mb-16 flex items-end justify-between max-w-3xl">
+        <header className="mb-16 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between max-w-3xl">
           <div>
             <p className="mb-3 text-xs uppercase tracking-[0.25em] text-neutral-500 dark:text-[#A8A3B8]">
               Blog

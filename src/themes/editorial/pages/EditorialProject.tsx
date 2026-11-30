@@ -83,7 +83,7 @@ function EditorialProject({ project, onBack }: ProjectPageProps) {
       {/* Cabecera del proyecto con voz de revista de arte */}
       <header className="border-b border-double border-[#1C1C1F]/20 px-6 py-14 md:px-10 md:py-20 dark:border-[#E9E6DF]/20">
         <div className="mx-auto max-w-7xl">
-          <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
+          <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <button
               type="button"
               onClick={onBack}
@@ -94,7 +94,7 @@ function EditorialProject({ project, onBack }: ProjectPageProps) {
             </button>
 
             {!requiresPin && project.photos.length > 1 && (
-              <div className="flex items-center gap-1 border border-black/15 bg-black/5 p-0.5 text-[11px] uppercase tracking-widest dark:border-[#F3EFE6]/15 dark:bg-[#F3EFE6]/5">
+              <div className="flex self-start items-center gap-1 border border-black/15 bg-black/5 p-0.5 text-[11px] uppercase tracking-widest dark:border-[#F3EFE6]/15 dark:bg-[#F3EFE6]/5 sm:self-auto">
                 <button
                   type="button"
                   onClick={() => setLayoutMode("masonry")}

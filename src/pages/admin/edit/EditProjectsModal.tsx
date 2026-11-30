@@ -217,14 +217,15 @@ function SortableRow({
       <button
         type="button"
         onClick={onEdit}
-        className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-neutral-200/80 px-2.5 text-xs font-medium text-neutral-600 transition-colors hover:border-(--visora-accent) hover:text-(--visora-accent) dark:border-[#27243A] dark:text-[#A8A3B8] dark:hover:border-(--visora-accent) dark:hover:text-[#F5F3FF]"
+        className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-neutral-200/80 px-2 sm:px-2.5 text-xs font-medium text-neutral-600 transition-colors hover:border-(--visora-accent) hover:text-(--visora-accent) dark:border-[#27243A] dark:text-[#A8A3B8] dark:hover:border-(--visora-accent) dark:hover:text-[#F5F3FF]"
         aria-label="Editar"
+        title="Editar proyecto"
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5">
           <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
           <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
         </svg>
-        <span>Editar</span>
+        <span className="hidden sm:inline">Editar</span>
       </button>
 
       <button

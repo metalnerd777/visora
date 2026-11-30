@@ -100,10 +100,10 @@ function Hero() {
           )}
 
           {/* Acciones principales */}
-          <div className="mt-12 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+          <div className="mt-12 flex w-full flex-col items-stretch gap-4 sm:w-auto sm:flex-row sm:items-center">
             <HeroLink
               to={primaryLink}
-              className="group inline-flex min-w-48 items-center justify-center gap-3 rounded-[var(--visora-btn-radius)] bg-white px-8 py-4 text-sm font-medium text-neutral-950 shadow-xl transition-all duration-300 hover:scale-[1.02] hover:bg-neutral-100 active:scale-95"
+              className="group inline-flex w-full items-center justify-center gap-3 rounded-[var(--visora-btn-radius)] bg-white px-8 py-4 text-sm font-medium text-neutral-950 shadow-xl transition-all duration-300 hover:scale-[1.02] hover:bg-neutral-100 active:scale-95 sm:w-auto sm:min-w-48"
             >
               <span>{profile.heroPrimaryButton ?? "Ver portfolio"}</span>
               <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
@@ -112,7 +112,7 @@ function Hero() {
             {showSecondary && (
               <HeroLink
                 to={secondaryLink}
-                className="inline-flex min-w-44 items-center justify-center rounded-[var(--visora-btn-radius)] border border-white/30 bg-white/5 px-8 py-4 text-sm font-medium text-white backdrop-blur-md transition-all duration-300 hover:border-white hover:bg-white/15 active:scale-95"
+                className="inline-flex w-full items-center justify-center rounded-[var(--visora-btn-radius)] border border-white/30 bg-white/5 px-8 py-4 text-sm font-medium text-white backdrop-blur-md transition-all duration-300 hover:border-white hover:bg-white/15 active:scale-95 sm:w-auto sm:min-w-44"
               >
                 {profile.heroSecondaryButton ?? "Contacto"}
               </HeroLink>

@@ -126,7 +126,7 @@ function About() {
       {/* Marcas y Clientes Destacados */}
       {profile.clients && profile.clients.length > 0 && (
         <section className="mt-24 border-t border-neutral-200/70 pt-16 dark:border-white/10">
-          <p className="text-xs uppercase tracking-[0.25em] text-neutral-400 dark:text-[#6F6A80]">
+          <p className="text-xs uppercase tracking-[0.25em] text-neutral-400 dark:text-[#A8A3B8]">
             Confianza & Publicaciones
           </p>
           <h3 className="mt-2 text-2xl font-light tracking-tight text-neutral-900 dark:text-[#F5F3FF] sm:text-3xl">
@@ -165,7 +165,7 @@ function About() {
       {/* Testimonios */}
       {profile.testimonials && profile.testimonials.length > 0 && (
         <section className="mt-20 border-t border-neutral-200/70 pt-16 dark:border-white/10">
-          <p className="text-xs uppercase tracking-[0.25em] text-neutral-400 dark:text-[#6F6A80]">
+          <p className="text-xs uppercase tracking-[0.25em] text-neutral-400 dark:text-[#A8A3B8]">
             Opiniones de Clientes
           </p>
           <h3 className="mt-2 text-2xl font-light tracking-tight text-neutral-900 dark:text-[#F5F3FF] sm:text-3xl">

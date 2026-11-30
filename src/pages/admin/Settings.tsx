@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Navigate } from "react-router-dom";
 
 import Field from "../../components/Field";
 import Toggle from "../../components/Toggle";
@@ -393,7 +393,9 @@ function SettingsPage() {
     [active],
   );
 
-  if (!admin) return null;
+  if (!admin) {
+    return <Navigate to="/admin" replace />;
+  }
 
   return (
     <main className="px-6 py-16 text-neutral-900 transition-colors dark:text-[#F5F3FF] md:px-10">

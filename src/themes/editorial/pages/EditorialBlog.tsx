@@ -40,7 +40,7 @@ function EditorialBlog() {
     <main>
       {/* Encabezado */}
       <header className="border-b border-[#1C1C1F]/15 px-6 py-14 md:px-10 md:py-20 dark:border-[#E9E6DF]/15">
-        <div className="mx-auto flex max-w-7xl items-end justify-between gap-8">
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs uppercase tracking-[0.35em] text-black/50 dark:text-[#F3EFE6]/50">
               {issue} · Blog
